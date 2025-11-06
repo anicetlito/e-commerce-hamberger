@@ -18,7 +18,7 @@ public class Role {
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private int id;
 	
-	@Column(length=50)
+	@Column(length=150)
 	@Enumerated(EnumType.STRING)
 	private TypeDeRole libelle;
 

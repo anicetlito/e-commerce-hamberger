@@ -28,7 +28,7 @@ public class Items {
 	private List<Commande> commande;
 	
 	@ManyToOne
-	@JoinColumn(name="idCat")
+	@JoinColumn(name="categorie")
 	private Categorie categorie;
 
 	public Integer getIdItm() {

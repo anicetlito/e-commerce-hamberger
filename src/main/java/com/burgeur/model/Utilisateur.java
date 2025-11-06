@@ -20,6 +20,10 @@ import jakarta.persistence.Table;
 @Table(name="utilisateur")
 public class Utilisateur implements UserDetails{
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	@Id
 	@GeneratedValue(strategy=GenerationType.IDENTITY)
 	private int id;
@@ -27,7 +31,9 @@ public class Utilisateur implements UserDetails{
 	private String email;
 	private String mdp;
 	private String phone;
-	private boolean actif = false;
+    //private boolean actif = false; 
+	private boolean actif = true; // pendant code validation
+	
 	
 	@OneToOne(cascade=CascadeType.ALL)
 	private Role role;
