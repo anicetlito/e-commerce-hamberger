@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,17 +29,20 @@ public class CommandeController {
 	@Autowired
 	private CommandeService commandeService;
 	
+	@PreAuthorize("hasAuthority('UTILISATEUR_CREATE')")
 	@PostMapping("/save")
 	private ResponseEntity<String> createUser(@RequestBody CommandeDtoId commandeDto){
 		CommandeDtoId commande = commandeService.createCommande(commandeDto);
 		return new ResponseEntity<>("Commmande à "+commande.lieuCom()+" bien crée",HttpStatus.CREATED);
 	}
 	
+	@PreAuthorize("hasAuthority('UTILISATEUR_READ')")
 	@GetMapping("/read")
 	public List<CommandeServiceName> readCommande(){
 		return commandeService.lire();
 	}
 	
+	@PreAuthorize("hasAuthority('UTILISATEUR_READ')")
 	@GetMapping("/readId/{id}")
 	public ResponseEntity<CommandeServiceName> readId(@PathVariable int id){
 		Optional<CommandeServiceName> selecteCommande = commandeService.lireId(id);
@@ -47,16 +51,19 @@ public class CommandeController {
 		
 	}
 	
+	@PreAuthorize("hasAuthority('UTILISATEUR_READ')")
 	@GetMapping("/readCount")
 	public CommandeCountDto readCount(@RequestParam String valid){
 		return commandeService.rechercheCommande(valid);
 	}
 	
+	@PreAuthorize("hasAuthority('UTILISATEUR_READ')")
 	@GetMapping("/readMontant")
 	public Integer getSumCommande() {
 		return commandeService.montantCumul();
 	}
 	
+	@PreAuthorize("hasAuthority('UTILISATEUR_UPDATE')")
 	@PutMapping("/update/{id}")
 	public ResponseEntity<CommandeDtoId> updateCom(@PathVariable int id, @RequestBody CommandeDtoId commandeDtoId){
 		try {
@@ -69,6 +76,7 @@ public class CommandeController {
 		}
 	}
 	
+	@PreAuthorize("hasAuthority('UTILISATEUR_DELETE')")
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<String> deleteCom(@PathVariable int id){
 		try {
@@ -81,6 +89,4 @@ public class CommandeController {
 		}
 	}
 	
-	// DOCS: implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0'
-
 }

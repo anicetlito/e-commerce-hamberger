@@ -2,6 +2,7 @@ package com.burgeur.ConfigurationSecurity;
 
 import java.util.List;
 
+import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -9,6 +10,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -21,9 +23,14 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.info.License;
+
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SecurityConfiguration {
 	
 	private final BCryptPasswordEncoder bCryptPasswordEncoder;
@@ -63,7 +70,7 @@ public class SecurityConfiguration {
 	                .requestMatchers(HttpMethod.PUT, "/items/update/{id}").permitAll()
 	                .requestMatchers(HttpMethod.DELETE, "/items/delete/{id}").permitAll()
 	                
-	                //.requestMatchers(HttpMethod.POST, "/commande/save").permitAll()
+	                .requestMatchers(HttpMethod.POST, "/commande/save").permitAll()
 	                .requestMatchers(HttpMethod.GET, "/commande/read").permitAll()
 	                .requestMatchers(HttpMethod.GET, "/commande/readId/{id}").permitAll()
 	                .requestMatchers(HttpMethod.PUT, "/commande/update/{id}").permitAll()
@@ -77,6 +84,9 @@ public class SecurityConfiguration {
 	                
 	                .requestMatchers(HttpMethod.POST, "/admin/inscription").permitAll()
 	                .requestMatchers(HttpMethod.POST, "/authentification/connexion").permitAll()
+	                
+	                .requestMatchers("/swagger-ui.html", "/swagger-ui/**","/v3/api-docs/**", "/docs/dc-api/**", "/webjars/**", "/swagger-resources/**").permitAll()
+	                
 	                .requestMatchers("/error").permitAll()
 	                .anyRequest().authenticated()
 	            )
@@ -113,4 +123,21 @@ public class SecurityConfiguration {
 	public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration) throws Exception {
 		return authenticationConfiguration.getAuthenticationManager();
 	}
+	
+	@Bean
+	 public OpenAPI springShopOpenAPI() {
+	     return new OpenAPI()
+	         .info(new Info().title("E-commerce  API")
+	             .description("API e-commerce ")
+	             .version("v1.0.0")
+	             .license(new License().name("Apache 2.0").url("http://springdoc.org")));
+	 }
+
+	 @Bean
+	 public GroupedOpenApi publicApi() {
+	     return GroupedOpenApi.builder()
+	         .group("public")
+	         .pathsToMatch("/**")
+	         .build();
+	 }
 }

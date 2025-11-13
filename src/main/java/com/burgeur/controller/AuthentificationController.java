@@ -28,7 +28,7 @@ public class AuthentificationController {
 	@PostMapping("/connexion")
     public Map<String,String> connexion(@RequestBody AuthentificationDto authentificationDto) {
     	
-           final  Authentication authentication = authenticationManager.authenticate(
+             final  Authentication authentication = authenticationManager.authenticate(
                  new UsernamePasswordAuthenticationToken(authentificationDto.username(), authentificationDto.password())
              );
              

@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,17 +26,20 @@ public class CategoriesController {
 	@Autowired
 	private CategorieService categorieService;
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_CREATE')")
 	@PostMapping("/save")
 	public ResponseEntity<String> createCategorie(@RequestBody CategorieDtoId categorieDto){
 		CategorieDtoId create = categorieService.createCategorie(categorieDto);
 		return new ResponseEntity<>("Categorie "+create.name()+" crée avec sucées",HttpStatus.CREATED);
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_READ')")
 	@GetMapping("/read")
 	public List<CategorieDtoId> reade(){
 		return categorieService.lire();
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_READ')")
 	@GetMapping("/readId/{id}")
 	public ResponseEntity<CategorieDtoId> readId(@PathVariable int id){
 		Optional<CategorieDtoId> lireId = categorieService.lireId(id);
@@ -43,6 +47,7 @@ public class CategoriesController {
 				.orElseGet(() -> ResponseEntity.notFound().build());
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_UPDATE')")
 	@PutMapping("/update/{id}")
 	public ResponseEntity<CategorieDtoId> update(@PathVariable int id, @RequestBody CategorieDtoId categorieDto){
 		try {
@@ -55,6 +60,7 @@ public class CategoriesController {
 		}
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_DELETE')")
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<String> delete(@PathVariable int id){
 		try{

@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,17 +27,20 @@ public class ItemsController {
 	@Autowired
 	private ItemsService itemsService;
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_CREATE')")
 	@PostMapping("/save")
 	private ResponseEntity<String> createItems(@RequestBody ItemsDtoId itemsDto){
 		ItemsDtoId saveItem = itemsService.createIteme(itemsDto);
 		return new ResponseEntity<>("Items "+saveItem.name()+" bien crée",HttpStatus.CREATED);
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_READ')")
 	@GetMapping("/read")
 	public List<ItemsServiceName> read(){
 		return itemsService.lire();
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_READ')")
 	@GetMapping("/readId/{id}")
 	private ResponseEntity<ItemsServiceName> readId(@PathVariable int id){
 		Optional<ItemsServiceName> salectItem = itemsService.lireId(id);
@@ -44,11 +48,13 @@ public class ItemsController {
 				.orElseGet(() -> ResponseEntity.notFound().build());
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_READ')")
 	@GetMapping("/count-items")
 	public Integer getCountPrix() {
 		return itemsService.getTotalItems();
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_UPDATE')")
 	@PutMapping("/update/{id}")
 	private ResponseEntity<ItemsDtoId> updateItem(@PathVariable int id, @RequestBody ItemsDtoId itemsDto){
 		try{
@@ -61,6 +67,7 @@ public class ItemsController {
 		}
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_DELETE')")
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<String> supprimerItems(@PathVariable int id){
 		try {

@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,6 +26,7 @@ public class UtilisateurController {
 	@Autowired
 	private UtilisateurService utilisateurService;
 	
+	@PreAuthorize("hasAuthority('UTILISATEUR_CREATE')")
 	@PostMapping("/inscription")
 	public ResponseEntity<?> createUser(@RequestBody UtilisateurDtoId utilisateurDtoId){
 		try {
@@ -37,11 +39,13 @@ public class UtilisateurController {
 		}
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_READ')")
 	@GetMapping("/read")
 	public List<UtulisateurServiceName> read(){
 		return utilisateurService.lire();
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_READ')")
 	@GetMapping("/readId/{id}")
 	public ResponseEntity<UtulisateurServiceName> readId(@PathVariable int id){
 		Optional<UtulisateurServiceName> selcteUser = utilisateurService.lireId(id);
@@ -50,11 +54,13 @@ public class UtilisateurController {
 				
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_READ')")
 	@GetMapping("/readSumUser")
 	public Integer sumUser() {
 		return utilisateurService.sumUtilisateurActif();
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_UPDATE')")
 	@PutMapping("/update/{id}")
 	public ResponseEntity<UtilisateurDtoId> update(@PathVariable int id, @RequestBody UtilisateurDtoId utilisateur){
 		try {
@@ -68,6 +74,7 @@ public class UtilisateurController {
 		
 	}
 	
+	@PreAuthorize("hasAuthority('ADMINISTRATEUR_DELETE')")
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<String> deleteId(@PathVariable int id){
 		try {
